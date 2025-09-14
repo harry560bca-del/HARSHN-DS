@@ -1,42 +1,21 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Harshdeep — Advanced College Portal</title>
-  <link href="style.css" rel="stylesheet">
-</head>
-<body>
-  <div class="wrap">
-    <header class="header">
-      <div class="brand">🚀 Harshdeep — College Portal</div>
-      <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
-        <a href="login.html">Login</a>
-      </nav>
-    </header>
+<script>
+const quickTools = document.getElementById('quickTools');
 
-    <section class="hero">
-      <div class="left">
-        <h1>Be the #1 in your class with a professional portfolio</h1>
-        <p>All guides, projects, notes and tools in one place. Sign up to unlock everything.</p>
-        <button onclick="window.location.href='login.html'">Get Started</button>
-      </div>
-      <div class="right">
-        <img src="assets/hero.png" alt="hero image">
-      </div>
-    </section>
-
-    <section class="tools">
-      <h2>Quick Tools</h2>
-      <div id="quickTools"></div>
-    </section>
-
-    <footer>© 2025 Harshdeep Patil</footer>
-  </div>
-  <script src="script.js"></script>
-</body>
-</html>
+// Fetch tools from backend
+fetch("https://harshn-cs.onrender.com/tools")
+  .then(res => res.json())
+  .then(data => {
+    quickTools.innerHTML = "";
+    data.forEach(tool => {
+      quickTools.innerHTML += `
+        <div style="padding:12px;background:rgba(255,255,255,0.05);border-radius:8px">
+          <h4>${tool.name}</h4>
+          <p>${tool.desc}</p>
+          <a href="${tool.link}" target="_blank">Open</a>
+        </div>`;
+    });
+  })
+  .catch(err => {
+    quickTools.innerHTML = "<div style='color:#f88'>Error loading tools</div>";
+  });
+</script>
