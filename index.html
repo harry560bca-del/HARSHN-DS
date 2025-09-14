@@ -1,21 +1,94 @@
-<script>
-const quickTools = document.getElementById('quickTools');
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harshdeep — College Project Portal</title>
+  <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="logo" class="logo" onerror="this.style.display='none'"/>
+        <div class="brand-text">
+          <div class="brand-title">Harshdeep Patil</div>
+          <div class="brand-sub">College Project Portal</div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="btn-login">Login</a>
+      </nav>
+    </div>
+  </header>
 
-// Fetch tools from backend
-fetch("https://harshn-cs.onrender.com/tools")
-  .then(res => res.json())
-  .then(data => {
-    quickTools.innerHTML = "";
-    data.forEach(tool => {
-      quickTools.innerHTML += `
-        <div style="padding:12px;background:rgba(255,255,255,0.05);border-radius:8px">
-          <h4>${tool.name}</h4>
-          <p>${tool.desc}</p>
-          <a href="${tool.link}" target="_blank">Open</a>
-        </div>`;
-    });
-  })
-  .catch(err => {
-    quickTools.innerHTML = "<div style='color:#f88'>Error loading tools</div>";
-  });
-</script>
+  <main>
+    <section class="hero section">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1>Be #1 in your class — company-style portfolio</h1>
+          <p class="lead">Professional guides, runnable projects, videos and tools for BCA students. Create account to unlock everything.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="login.html">Get Started</a>
+            <button class="btn ghost" id="watchIntro">Watch Intro</button>
+          </div>
+          <ul class="features">
+            <li>2000+ words BCA guide (coming in Guide page)</li>
+            <li>Runnable projects: JS, Python (in-browser), C/C++ demos</li>
+            <li>Upload & showcase images/videos</li>
+          </ul>
+        </div>
+
+        <div class="hero-right">
+          <!-- Place assets/hero.png in repo. fallback uses remote image -->
+          <img id="heroImage" src="assets/hero.png" alt="hero image" onerror="this.src='https://picsum.photos/520/320?blur=2'">
+        </div>
+      </div>
+    </section>
+
+    <section id="toolsSection" class="section card-edged">
+      <div class="container">
+        <h2>Quick Tools</h2>
+        <p class="muted">Login to access full tools. Quick list below is loaded from backend.</p>
+        <div id="quickTools" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="projectsSection" class="section">
+      <div class="container">
+        <h2>Live Projects</h2>
+        <div id="projectsGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="section card-edged small-note">
+      <div class="container">
+        <strong>Note:</strong> This site connects to backend at <code>https://harshn-cs.onrender.com</code>. If tools/projects do not appear check browser Console → Network (CORS / 404 / 500).
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© 2025 Harshdeep Patil — College Showcase</div>
+    </div>
+  </footer>
+
+  <!-- Intro modal -->
+  <div id="introModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeIntro">Close</button>
+      <video controls style="width:100%;max-height:420px">
+        <source src="assets/intro.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
